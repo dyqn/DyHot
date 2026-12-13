@@ -29,3 +29,6 @@ coverage
 
 # Environment
 .env
+
+# WorkBuddy 工作目录（本地记忆/日志，非项目源码）
+.workbuddy/
