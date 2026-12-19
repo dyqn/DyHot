@@ -18,10 +18,10 @@
           />
           <n-text class="name-text">{{ hotData.label }}</n-text>
         </div>
-        <n-text v-if="hotListData?.type" class="subtitle" :depth="2">
-          {{ hotListData.type }}
-        </n-text>
-        <n-skeleton v-else width="60px" text round />
+        <div v-if="hotListData?.type" class="subtitle">{{ hotListData.type }}</div>
+        <div v-else class="subtitle subtitle-skeleton">
+          <n-skeleton width="48px" text round />
+        </div>
       </n-space>
     </template>
     <n-scrollbar class="news-list" ref="scrollbarRef">
@@ -76,6 +76,9 @@
               @click.stop="jumpLink(item)"
             >
               {{ item.title }}
+            </n-text>
+            <n-text v-if="formatHot(item.hot)" class="hot" :depth="3">
+              {{ formatHot(item.hot) }}
             </n-text>
           </div>
         </div>
@@ -154,6 +157,12 @@ const props = defineProps({
 
 // 更新时间
 const updateTime = ref(null);
+
+// 热度格式化：数字补「次」，字符串（如「10万」「3.2亿」）原样显示
+const formatHot = (hot) => {
+  if (hot === undefined || hot === null || hot === "") return null;
+  return typeof hot === "number" ? `${hot}次` : hot;
+};
 
 // 刷新按钮数据
 const lastClickTime = ref(
@@ -274,20 +283,32 @@ onMounted(() => {
     align-items: center;
     font-size: 16px;
     height: 26px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--n-border-color);
     .name {
       display: flex;
       align-items: center;
       .n-avatar {
         background-color: transparent;
-        width: 20px;
-        height: 20px;
+        width: 22px;
+        height: 22px;
         margin-right: 8px;
+      }
+      .name-text {
+        font-weight: 600;
       }
     }
 
     .subtitle {
       margin-left: auto;
-      font-size: 12px;
+      font-size: 14px;
+      line-height: 20px;
+      color: #666666;
+      white-space: nowrap;
+    }
+    .subtitle-skeleton {
+      background-color: transparent;
+      padding: 0;
     }
   }
 
@@ -345,47 +366,41 @@ onMounted(() => {
       }
 
       .num {
-        width: 24px;
-        height: 24px;
-        min-width: 24px;
+        width: 20px;
+        min-width: 20px;
         margin-right: 8px;
-        font-size: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: var(--n-border-color);
-        border-radius: 8px;
-        transition: all 0.3s;
-
-        &:hover {
-          background-color: var(--n-close-color-hover);
-        }
+        font-size: 16px;
+        font-weight: 600;
+        font-family: "PingFang SC", Arial, sans-serif;
+        text-align: center;
+        flex-shrink: 0;
 
         &.one {
-          background-color: #ea444d;
-          color: #fff;
+          color: #ea444d;
         }
 
         &.two {
-          background-color: #ed702d;
-          color: #fff;
+          color: #ed702d;
         }
 
         &.three {
-          background-color: #eead3f;
-          color: #fff;
+          color: #eead3f;
         }
       }
 
       .text {
         position: relative;
         display: inline-block;
-        width: 100%;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         transition: all 0.3s;
 
         @media (min-width: 768px) {
           &:hover {
-            transform: translateX(4px);
+            color: #1199ff;
 
             &::after {
               width: 90%;
@@ -395,7 +410,7 @@ onMounted(() => {
 
         @media (max-width: 768px) {
           &:active {
-            color: #ea444d;
+            color: #1199ff;
           }
         }
 
@@ -411,6 +426,15 @@ onMounted(() => {
           border-radius: 8px;
           transition: all 0.3s;
         }
+      }
+
+      .hot {
+        flex-shrink: 0;
+        margin-left: 8px;
+        font-size: 14px;
+        font-family: "PingFang SC", Arial, sans-serif;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
       }
     }
   }

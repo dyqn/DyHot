@@ -129,12 +129,6 @@ export const mainStore = defineStore("mainData", {
           show: true,
         },
         {
-          label: "NGA",
-          name: "ngabbs",
-          order: 20,
-          show: true,
-        },
-        {
           label: "HelloGitHub",
           name: "hellogithub",
           order: 21,
@@ -150,6 +144,96 @@ export const mainStore = defineStore("mainData", {
           label: "知乎日报",
           name: "zhihu-daily",
           order: 23,
+          show: true,
+        },
+        {
+          label: "腾讯视频",
+          name: "qqvideo",
+          order: 24,
+          show: true,
+        },
+        {
+          label: "爱奇艺",
+          name: "iqiyi",
+          order: 25,
+          show: true,
+        },
+        {
+          label: "Steam",
+          name: "steam",
+          order: 26,
+          show: true,
+        },
+        {
+          label: "Freebuf",
+          name: "freebuf",
+          order: 27,
+          show: true,
+        },
+        {
+          label: "酷安",
+          name: "coolapk",
+          order: 28,
+          show: true,
+        },
+        {
+          label: "虎扑",
+          name: "hupu",
+          order: 29,
+          show: true,
+        },
+        {
+          label: "快手",
+          name: "kuaishou",
+          order: 30,
+          show: true,
+        },
+        {
+          label: "Product Hunt",
+          name: "producthunt",
+          order: 31,
+          show: true,
+        },
+        {
+          label: "Hacker News",
+          name: "hackernews",
+          order: 32,
+          show: true,
+        },
+        {
+          label: "虫部落",
+          name: "chongbuluo",
+          order: 33,
+          show: true,
+        },
+        {
+          label: "凤凰网",
+          name: "ifeng",
+          order: 34,
+          show: true,
+        },
+        {
+          label: "牛客",
+          name: "nowcoder",
+          order: 35,
+          show: true,
+        },
+        {
+          label: "雪球",
+          name: "xueqiu",
+          order: 36,
+          show: true,
+        },
+        {
+          label: "财联社",
+          name: "cls",
+          order: 37,
+          show: true,
+        },
+        {
+          label: "华尔街见闻",
+          name: "wallstreetcn",
+          order: 38,
           show: true,
         },
       ],
@@ -182,6 +266,8 @@ export const mainStore = defineStore("mainData", {
       console.log("列表尝试更新", this.defaultNewsArr, this.newsArr);
       // 执行比较并迁移
       if (this.newsArr.length > 0) {
+        // 已下线的信息源：从持久化列表中移除，避免老用户仍看到
+        this.newsArr = this.newsArr.filter((news) => news.name !== "ngabbs");
         for (const newItem of this.defaultNewsArr) {
           const exists = this.newsArr.some(
             (news) => newItem.label === news.label && newItem.name === news.name
