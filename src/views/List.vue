@@ -81,7 +81,7 @@
                         ? 'two'
                         : index + 1 + (pageNumber - 1) * 20 === 3
                         ? 'three'
-                        : null
+                        : 'gray'
                     "
                     :depth="2"
                   >
@@ -346,6 +346,9 @@ onMounted(() => {
         &.three {
           background-color: #eead3f;
           color: #fff;
+        }
+        &.gray {
+          color: #999999;
         }
       }
       .text {

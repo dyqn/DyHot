@@ -65,7 +65,7 @@
                   ? 'two'
                   : index === 2
                   ? 'three'
-                  : null
+                  : 'gray'
               "
               :depth="2"
               >{{ index + 1 }}</n-text
@@ -385,6 +385,10 @@ onMounted(() => {
 
         &.three {
           color: #eead3f;
+        }
+
+        &.gray {
+          color: #999999;
         }
       }
 
