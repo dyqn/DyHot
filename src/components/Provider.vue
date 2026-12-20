@@ -37,15 +37,9 @@ import { mainStore } from "@/store";
 const store = mainStore();
 const osThemeRef = useOsTheme();
 
-// 明暗切换
-let theme = ref(null);
-const changeTheme = () => {
-  if (store.siteTheme === "light") {
-    theme.value = null;
-  } else if (store.siteTheme === "dark") {
-    theme.value = darkTheme;
-  }
-};
+// 明暗切换：用 computed 直接从 store 派生，与 store.siteTheme 同步更新，
+// 避免经过 watch 的调度再改 ref 造成的一帧以上延迟
+const theme = computed(() => (store.siteTheme === "dark" ? darkTheme : null));
 
 // 根据系统决定明暗切换
 const osThemeChange = (val) => {
@@ -53,14 +47,6 @@ const osThemeChange = (val) => {
     val == "dark" ? (store.siteTheme = "dark") : (store.siteTheme = "light");
   }
 };
-
-// 监听明暗变化
-watch(
-  () => store.siteTheme,
-  () => {
-    changeTheme();
-  }
-);
 
 // 监听系统明暗变化
 watch(
@@ -102,7 +88,6 @@ const NaiveProviderContent = defineComponent({
 });
 
 onMounted(() => {
-  changeTheme();
   osThemeChange(osThemeRef.value);
 });
 </script>

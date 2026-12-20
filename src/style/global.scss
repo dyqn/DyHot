@@ -22,3 +22,11 @@ body,
 .fade-leave-to {
   opacity: 0;
 }
+
+// 主题切换瞬间禁用所有过渡，让明暗即时生效（setSiteTheme 中临时挂载此 class）
+html.theme-no-transition,
+html.theme-no-transition *,
+html.theme-no-transition *::before,
+html.theme-no-transition *::after {
+  transition: none !important;
+}

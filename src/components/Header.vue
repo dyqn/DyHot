@@ -5,9 +5,21 @@
         <img src="/ico/favicon.png" alt="logo" />
         <div class="name">
           <n-text>今日热榜</n-text>
-          <n-text :depth="3">汇聚全网热点，热门尽览无余</n-text>
         </div>
       </div>
+      <nav class="category-nav">
+        <div class="nav-inner">
+          <router-link
+            v-for="cat in categories"
+            :key="cat.id"
+            :to="cat.path"
+            class="nav-item"
+            :class="{ active: isActive(cat) }"
+          >
+            {{ cat.label }}
+          </router-link>
+        </div>
+      </nav>
       <div class="current-time" v-if="store.timeData">
         <n-text class="time">{{ store.timeData.time.text }}</n-text>
         <n-text class="date" :depth="3">
@@ -105,6 +117,21 @@ const store = mainStore();
 const timeInterval = ref(null);
 const showRefresh = ref(false);
 
+// 分类导航（移植自 newsnow 的 columns）
+const categories = [
+  { id: "home", label: "首页", path: "/" },
+  { id: "china", label: "国内", path: "/c/china" },
+  { id: "world", label: "国际", path: "/c/world" },
+  { id: "tech", label: "科技", path: "/c/tech" },
+  { id: "finance", label: "财经", path: "/c/finance" },
+  { id: "sports", label: "体育", path: "/c/sports" },
+];
+const currentPath = computed(() => router.currentRoute.value?.path || "/");
+const isActive = (cat) =>
+  cat.id === "home"
+    ? currentPath.value === "/"
+    : currentPath.value === cat.path;
+
 // 移动端时间模块
 const timeRender = () => {
   return h(
@@ -169,7 +196,7 @@ const menuOptions = [
     key: "changeTheme",
     icon: () => {
       return h(NIcon, null, {
-        default: () => (store.siteTheme === "light" ? h(Moon) : h(SunOne)),
+        default: () => h(store.siteTheme === "light" ? Moon : SunOne),
       });
     },
   },
@@ -232,15 +259,15 @@ onBeforeUnmount(() => {
     width: 100%;
     max-width: 1800px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 28px;
     .logo {
       display: flex;
       flex-direction: row;
       align-items: center;
       cursor: pointer;
+      flex-shrink: 0;
       img {
         width: 50px;
         height: 50px;
@@ -250,14 +277,38 @@ onBeforeUnmount(() => {
       .name {
         display: flex;
         flex-direction: column;
+        white-space: nowrap;
         span {
-          &:nth-of-type(1) {
-            font-size: 20px;
-            font-weight: bold;
-            transition: all 0.3s;
+          font-size: 20px;
+          font-weight: bold;
+          transition: all 0.3s;
+        }
+      }
+    }
+    .category-nav {
+      flex: 1;
+      min-width: 0;
+      margin-left: 20px;
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        flex-wrap: nowrap;
+        .nav-item {
+          padding: 6px 14px;
+          border-radius: 20px;
+          font-size: 14px;
+          white-space: nowrap;
+          text-decoration: none;
+          color: var(--n-text-color-2);
+          transition: background-color 0.2s, color 0.2s;
+          &:hover {
+            color: #1199ff;
           }
-          &:nth-of-type(2) {
-            font-size: 12px;
+          &.active {
+            color: var(--n-text-color-1);
+            font-weight: bold;
           }
         }
       }
@@ -266,25 +317,50 @@ onBeforeUnmount(() => {
       display: flex;
       flex-direction: column;
       align-items: center;
+      flex-shrink: 0;
       .date {
         font-size: 12px;
       }
     }
+    .controls {
+      flex-shrink: 0;
+    }
     .mobile {
       display: none;
     }
-    @media (max-width: 768px) {
-      display: flex;
+  }
+  @media (max-width: 768px) {
+    height: 128px;
+    padding: 12px 5vw 10px;
+    align-items: flex-start;
+    section {
+      flex-wrap: wrap;
+      align-content: center;
+      gap: 28px 12px;
+      .category-nav {
+        order: 1;
+        flex: 0 0 100%;
+        margin-left: 0;
+        .nav-inner {
+          justify-content: flex-start;
+          overflow-x: auto;
+          gap: 4px;
+          .nav-item {
+            padding: 5px 10px;
+            font-size: 13px;
+          }
+        }
+      }
       .logo {
+        flex: 1;
         img {
           width: 40px;
           height: 40px;
+          margin-right: 8px;
         }
         .name {
           span {
-            &:nth-of-type(1) {
-              font-size: 18px;
-            }
+            font-size: 18px;
           }
         }
       }
@@ -294,6 +370,7 @@ onBeforeUnmount(() => {
       }
       .mobile {
         display: block;
+        flex-shrink: 0;
       }
     }
   }

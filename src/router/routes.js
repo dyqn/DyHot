@@ -8,6 +8,15 @@ const routes = [
     },
     component: () => import("@/views/Home.vue"),
   },
+  // 分类榜单
+  {
+    path: "/c/:column",
+    name: "category",
+    meta: {
+      title: "分类榜单",
+    },
+    component: () => import("@/views/Category.vue"),
+  },
   // 新闻列表
   {
     path: "/list",

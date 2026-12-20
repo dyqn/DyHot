@@ -62,6 +62,7 @@ onMounted(() => {
       box-sizing: border-box;
       &.show {
         height: 70px;
+        padding: 10px 5vw;
         border-bottom: 2px solid var(--n-border-color);
         background-color: var(--n-color);
         :deep(section) {
@@ -96,6 +97,21 @@ onMounted(() => {
     max-width: 1800px;
     margin: 0 auto;
     min-height: calc(100vh - 238px);
+  }
+
+  @media (max-width: 768px) {
+    &.fixed {
+      .header {
+        height: 128px;
+        &.show {
+          height: 128px;
+          padding: 10px 5vw;
+        }
+      }
+      main {
+        padding-top: 128px;
+      }
+    }
   }
 }
 
