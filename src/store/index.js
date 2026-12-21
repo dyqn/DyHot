@@ -191,13 +191,6 @@ export const mainStore = defineStore("mainData", {
           column: "world",
         },
         {
-          label: "Freebuf",
-          name: "freebuf",
-          order: 27,
-          show: true,
-          column: "tech",
-        },
-        {
           label: "酷安",
           name: "coolapk",
           order: 28,
@@ -461,7 +454,8 @@ export const mainStore = defineStore("mainData", {
       // 执行比较并迁移
       if (this.newsArr.length > 0) {
         // 已下线的信息源：从持久化列表中移除，避免老用户仍看到
-        this.newsArr = this.newsArr.filter((news) => news.name !== "ngabbs");
+        const removedNews = ["ngabbs", "freebuf"];
+        this.newsArr = this.newsArr.filter((news) => !removedNews.includes(news.name));
         for (const newItem of this.defaultNewsArr) {
           const exists = this.newsArr.some(
             (news) => newItem.label === news.label && newItem.name === news.name
